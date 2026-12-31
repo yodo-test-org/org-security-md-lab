@@ -8,7 +8,7 @@ Organization 共通の `SECURITY.md` を上書きする挙動を確認したい�
 SECURITY.md
 ```
 
-そのファイルを commit すると、GitHub は `yodo-test-org/.github` の Organization 共通 policy ではなく、このリポジトリ固有の policy を使うはずです。
+作業ブランチの変更が既定ブランチにマージされた後、GitHub の **Security → Policy** にこのサンプルの見出しが表示されるか確認します。実験前の点検と復元方法は、リポジトリの `docs/security-md-behavior.md` を参照してください。
 
 ## 脆弱性報告
 

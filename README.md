@@ -13,7 +13,7 @@
 
 ## 重要な設計
 
-このリポジトリには、意図的にルートの `SECURITY.md` を置いていません。
+このリポジトリの初期状態では、`.github/SECURITY.md`、ルートの `SECURITY.md`、`docs/SECURITY.md` のいずれも置いていません。
 
 理由は、最初の実験で Organization 共通の security policy が継承されることを確認するためです。
 
@@ -25,14 +25,13 @@ https://github.com/yodo-test-org/.github/blob/main/SECURITY.md
 
 ## 実験手順
 
-1. GitHub でこのリポジトリを開く。
-2. **Security** タブを開く。
-3. サイドバーから **Policy** または **Security policy** を開く。
-4. 表示される policy が `yodo-test-org/.github` 由来か確認する。
-5. 新しい issue の作成画面を開き、security policy へのリンクが表示されるか確認する。
-6. `examples/repository-SECURITY.md` を `SECURITY.md` としてコピーする。
-7. commit する。
-8. もう一度 **Security** タブを開き、リポジトリ固有の policy が使われるか確認する。
+観察対象は GitHub 上の `yodo-test-org/org-security-md-lab` です。**Code** で既定ブランチ（現在は `main`）を選び、次の各段階でファイルと **Security → Policy** の表示を照合します。ローカルの commit や作業ブランチへの push だけでは、既定ブランチは変わりません。
+
+1. **継承を確認する。** 既定ブランチの上記 3 か所がすべて空なら、表示内容を上の共通ポリシーと照合します。既存ファイルがあれば実験を中止し、移動・削除しません。
+2. **上書きを確認する。** 実験の許可を得たら作業ブランチで[サンプル](examples/repository-SECURITY.md)をルートの `SECURITY.md` にコピーし、この追加だけを PR にします。マージ後、既定ブランチで追加を確認し、表示の見出しが `Repository Security Policy` に変わったことを確かめます。
+3. **継承に戻す。** [復元前の確認](docs/security-md-behavior.md)に従い、実験で追加したままのファイルだけを別の PR で取り除きます。マージ後、既定ブランチの 3 か所に固有ファイルがなく、表示が共通ポリシーに戻ったところまで確認します。
+
+必要に応じて新規 Issue の作成画面でポリシーへのリンク先も確認し、送信せずに閉じます。
 
 ## ファイル構成
 
@@ -46,4 +45,4 @@ https://github.com/yodo-test-org/.github/blob/main/SECURITY.md
 - GitHub Docs: Creating a default community health file
   https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file
 - GitHub Docs: Adding a security policy to your repository
-  https://docs.github.com/github/managing-security-vulnerabilities/adding-a-security-policy-to-your-repository
+  https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/add-security-policy
