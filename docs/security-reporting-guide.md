@@ -90,10 +90,10 @@ Organization 単位では、GitHub の security configuration を使って、新
 
 このリポジトリでは、次を確認します。
 
-- ルートに `SECURITY.md` がない場合、`yodo-test-org/.github/SECURITY.md` が表示されるか。
+- 既定ブランチの `.github/`、ルート、`docs/` のいずれにも `SECURITY.md` がない場合、共通ポリシーが表示されるか。
 - **Security** タブに security policy が表示されるか。
 - Private vulnerability reporting を有効にしたとき、**Report a vulnerability** ボタンが表示されるか。
-- `examples/repository-SECURITY.md` を `SECURITY.md` にコピーしたとき、リポジトリ固有の policy が優先されるか。
+- [優先順位の実験](security-md-behavior.md)で、追加・復元の各 PR を既定ブランチにマージした後に表示が切り替わるか。
 
 ## 報告テンプレート
 
